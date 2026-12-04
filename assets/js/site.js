@@ -6,7 +6,8 @@
   function current() {
     return root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   }
-  function sync() { button.setAttribute('aria-pressed', String(current() === 'dark')); }
+  // The label names the mode a click will switch to.
+  function sync() { button.textContent = current() === 'dark' ? 'Light mode' : 'Dark mode'; }
   button.addEventListener('click', function () {
     root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
