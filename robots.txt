@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cole-rose.github.io/sitemap.xml
