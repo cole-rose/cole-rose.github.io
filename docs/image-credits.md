@@ -33,7 +33,7 @@ organizations.
 | File | Notes |
 | --- | --- |
 | `crane-challenge.svg` | Original drawing (crane with a detection box) for the Navy’s Crane Challenge. No official logo was found. |
-| `assets/img/favicon.svg` | Original pipeline-node icon. |
+| `assets/img/favicon-face-64.png`, `favicon-face-180.png` | Circular crops of the owner’s photo, used as the tab icon. |
 | `assets/img/og-image.jpg` | Social preview rendered from the site’s own fonts, colors and the headshot. |
 | `assets/img/story-toppers.jpg`, `story-stem.jpg`, `story-pta.jpg` | Resized from the original About page images; original sources and licenses not recorded. |
 | `assets/img/projects/lead-agent.svg` | Original drawing made for this site. |
