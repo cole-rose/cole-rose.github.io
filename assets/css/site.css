@@ -226,3 +226,4 @@ a[target=_blank]::after{content:" ↗" / " (opens in a new tab)";font-size:.85em
 .tags li{font-size:.875rem;line-height:1.3;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
 @media (max-width:62rem){.tool{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:34rem){.tool{grid-template-columns:1fr}}
+.btn[target=_blank]::after{margin-left:.35em}
