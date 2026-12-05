@@ -29,6 +29,7 @@
   var total = slides.length;
   var index = 0;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  var narrow = matchMedia('(max-width: 48rem)');
 
   track.classList.add('is-slides');
   track.tabIndex = 0;
@@ -55,13 +56,22 @@
   var count = document.createElement('span');
   count.setAttribute('aria-live', 'polite');
   nav.append(prev, count, next);
-  track.after(nav);
+  // On narrow screens the controls sit above the slides, so they stay put
+  // while the box takes the height of the current slide.
+  function place() { if (narrow.matches) track.before(nav); else track.after(nav); }
+  function fit() {
+    var border = track.offsetHeight - track.clientHeight;
+    track.style.height = narrow.matches ? slides[index].offsetHeight + border + 'px' : '';
+  }
+  place();
+  narrow.addEventListener('change', function () { place(); fit(); });
 
   function show(i) {
     index = Math.max(0, Math.min(total - 1, i));
     count.textContent = (index + 1) + ' / ' + total;
     prev.setAttribute('aria-disabled', String(index === 0));
     next.setAttribute('aria-disabled', String(index === total - 1));
+    fit();
   }
   function go(i) {
     show(i);
@@ -84,4 +94,9 @@
   });
   addEventListener('resize', function () { track.scrollTo({ left: index * track.clientWidth }); });
   show(0);
+  // Covers late image loads, font changes and rotation.
+  if (window.ResizeObserver) {
+    var observer = new ResizeObserver(fit);
+    slides.forEach(function (slide) { observer.observe(slide); });
+  }
 })();

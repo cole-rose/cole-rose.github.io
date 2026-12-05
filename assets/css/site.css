@@ -187,15 +187,6 @@ code{font-size:.9em;background:var(--surface);border:1px solid var(--line);borde
   .out li{grid-template-columns:5rem minmax(0,1fr);gap:.75rem}
   .out .fig{font-size:1.3rem}
 }
-/* rem queries follow the reader's font size: this catches large text on phones */
-@media (max-width:19rem){
-  .stage{padding-left:2.5rem}
-  .node{width:2rem;height:2rem}
-  .stage:not(:last-child)::before,.stage:not(:last-child)::after{left:calc(1rem - 1px);top:1rem}
-  .out li{grid-template-columns:minmax(0,1fr);gap:.25rem}
-  .out .fig{text-align:left}
-  .list li{grid-template-columns:minmax(0,1fr);gap:.5rem}
-}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -213,8 +204,10 @@ code{font-size:.9em;background:var(--surface);border:1px solid var(--line);borde
 .slide-nav{display:flex;justify-content:center;align-items:center;gap:1.25rem;margin-top:1rem;font-variant-numeric:tabular-nums;color:var(--muted)}
 .slide-nav button{font:inherit;font-size:1.25rem;width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
 .slide-nav button[aria-disabled=true]{opacity:.4;cursor:default}
+@media (max-width:48rem){.slide-nav{margin:0 0 1rem}}
 
 @media (max-width:48rem){
+  .chapters.is-slides{align-items:flex-start;overflow-y:hidden}
   .chapters.is-slides .chapter{min-height:0;align-content:start;gap:1rem;padding:1.25rem}
   .chapter p{font-size:1rem;line-height:1.5}
   .chapter img{max-width:min(100%,9rem)}
@@ -241,3 +234,53 @@ a[target=_blank]::after{content:" ↗" / " (opens in a new tab)";font-size:.85em
 .tags li:not(:last-child)::after{content:",";margin-right:.4em}
 @media (max-width:34rem){.tool-card{grid-template-columns:minmax(0,1fr)}}
 .btn[target=_blank]::after{margin-left:.35em}
+/* phone type and spacing scale; buttons keep their touch size */
+@media (max-width:48rem){
+  :root{--gutter:1.125rem;line-height:1.55}
+  body{font-size:.9375rem}
+  .top{padding-block:.75rem;column-gap:1rem}
+  .top .mark{font-size:1.125rem}
+  .top nav a{font-size:.875rem;padding-block:.3rem}
+  .hero{padding-block:1rem 2rem;gap:1.25rem}
+  .hero h1{font-size:2.5rem}
+  .hero .role{font-size:1.1875rem;margin-top:.75rem}
+  .hero .value{font-size:.9375rem;margin-top:.75rem}
+  .sec,.pipeline{padding-block:2rem}
+  .sec-h{font-size:min(1.5rem,11vw);margin-bottom:1rem}
+  .pipeline h2{font-size:1.125rem;margin-bottom:1.25rem}
+  .about{gap:1.5rem}
+  .about p{font-size:1rem;line-height:1.55}
+  .langs ul{font-size:1rem}
+  .stages{gap:1rem}
+  .stage{padding-left:3.25rem}
+  .node{width:2.25rem;height:2.25rem;box-shadow:0 0 0 4px var(--bg)}
+  .node svg{width:1rem;height:1rem}
+  .stage:not(:last-child)::before,.stage:not(:last-child)::after{left:calc(1.125rem - 1px);top:1.125rem;height:calc(100% + 1rem)}
+  .stage .what{font-size:1.0625rem}
+  .stage .who{margin-top:.4rem}
+  .stage .chip{height:2.25rem}
+  .stage .chip img{height:1.75rem;max-width:min(7rem,100%)}
+  .stage .chip.cm img{height:2.25rem}
+  .job{gap:.6rem;padding-bottom:2rem}
+  .job h3,.research h3,.proj h3{font-size:1.1875rem}
+  .role{margin-top:1rem}
+  .out{gap:.65rem}
+  .out li{grid-template-columns:4rem minmax(0,1fr);gap:.65rem}
+  .out .fig{font-size:1.0625rem}
+  .out .fig.word{font-size:.8125rem}
+  .chapter p{font-size:.9375rem}
+  .research{gap:1.5rem}
+  .list li{padding-block:.75rem}
+  .tool-card{padding-block:.75rem}
+  .contact{padding-block:2.5rem}
+  .contact h2{font-size:1.625rem}
+}
+/* rem queries follow the reader's font size: this catches large text on phones */
+@media (max-width:19rem){
+  .stage{padding-left:2.5rem}
+  .node{width:2rem;height:2rem}
+  .stage:not(:last-child)::before,.stage:not(:last-child)::after{left:calc(1rem - 1px);top:1rem}
+  .out li{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .out .fig{text-align:left}
+  .list li{grid-template-columns:minmax(0,1fr);gap:.5rem}
+}
