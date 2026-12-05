@@ -7,7 +7,11 @@
     return root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   }
   // The label names the mode a click will switch to.
-  function sync() { button.textContent = current() === 'dark' ? 'Light mode' : 'Dark mode'; }
+  function sync() {
+    button.textContent = current() === 'dark' ? 'Light mode' : 'Dark mode';
+    var color = current() === 'dark' ? '#0F2A30' : '#EEF5F4';
+    document.querySelectorAll('meta[name=theme-color]').forEach(function (m) { m.content = color; });
+  }
   button.addEventListener('click', function () {
     root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
@@ -65,11 +69,13 @@
   }
   prev.addEventListener('click', function () { go(index - 1); });
   next.addEventListener('click', function () { go(index + 1); });
-  track.addEventListener('keydown', function (e) {
+  function arrows(e) {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
     go(index + (e.key === 'ArrowRight' ? 1 : -1));
-  });
+  }
+  track.addEventListener('keydown', arrows);
+  nav.addEventListener('keydown', arrows);
   // Keeps the counter right after a swipe or trackpad scroll.
   var timer;
   track.addEventListener('scroll', function () {
